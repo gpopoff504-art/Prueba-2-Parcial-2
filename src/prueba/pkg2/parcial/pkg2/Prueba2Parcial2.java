@@ -30,7 +30,7 @@ public class Prueba2Parcial2 {
         FileWriter fw = new FileWriter("tareas.txt", true);
         fw.write("PENDIENTE|" + tarea + "\n");
         fw.close();
-        System.out.println("Tarea agregada: " + tarea);
+        System.out.println("✓ Tarea agregada: " + tarea);
     }
 
     static void mostrarTareas() throws IOException {
@@ -41,7 +41,7 @@ public class Prueba2Parcial2 {
         }
         FileReader fr = new FileReader(archivo);
         System.out.println("\nLISTA DE TAREAS");
-        System.out.println("====================");
+        System.out.println("===================");
         int caracter;
         String linea = "";
         int numero = 1;
@@ -50,7 +50,7 @@ public class Prueba2Parcial2 {
             if (c == '\n') {
                 if (!linea.isEmpty()) {
                     String[] p = linea.split("\\|", 2);
-                    String marca = p[0].equals("COMPLETADA") ? "[v]" : "[ ]";
+                    String marca = p[0].equals("COMPLETADA") ? "[✓]" : "[ ]";
                     System.out.println(numero + ". " + marca + " " + p[1]);
                     numero++;
                     linea = "";
@@ -87,7 +87,7 @@ public class Prueba2Parcial2 {
             if (!l.isEmpty()) fw.write(l + "\n");
         }
         fw.close();
-        System.out.println("Tarea #" + numero + " completada: " + p[1]);
+        System.out.println("✓ Tarea #" + numero + " completada: " + p[1]);
     }
 
     /**
